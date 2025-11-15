@@ -1,0 +1,31 @@
+
+{% if err %}
+<h1>{{err}}</h1>
+{% else %}
+<div>
+    <h2> Menu : {{menu}} </h2>
+</div>
+{% if is_menu %}
+<div>
+    <ul>
+    {% for item in menu.items.all %}
+        {% if not item.parent %}
+            <li> <a href="/{{item.url}}">{{item.title}}</a> </li>
+        {% endif %}
+    {% endfor %}
+    </ul>
+</div>
+{% endif %}
+{% if item %}
+<div>
+    Active item : "{{item.title}}"
+    <b>Items :</b>
+    <ul>
+        {% for child in item.childs.all %}
+            <li> <a href="/{{child.url}}">{{child.title}}</a></li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+<br>
+{% endif %}

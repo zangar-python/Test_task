@@ -1,0 +1,13 @@
+
+{% for menu in menu_list %}
+    <div>
+        <h2>Menu :<a href="/{{menu.url}}">{{menu}} </a> </h2>
+    </div>
+    <ul>
+    {% for child in menu.items.all %}
+        {% if not child.parent %}
+            <li><a href="/{{ child.url }}">{{ child.title }}</a></li>
+        {% endif %}
+    {% endfor %}
+    </ul>
+{% endfor %}
